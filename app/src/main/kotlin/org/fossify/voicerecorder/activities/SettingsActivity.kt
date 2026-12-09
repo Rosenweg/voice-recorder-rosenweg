@@ -16,6 +16,7 @@ import org.fossify.commons.extensions.toast
 import org.fossify.commons.extensions.updateTextColors
 import org.fossify.commons.helpers.IS_CUSTOMIZING_COLORS
 import org.fossify.commons.helpers.NavigationIcon
+import org.fossify.commons.helpers.RosenwegEinstellungen
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.helpers.isQPlus
 import org.fossify.commons.helpers.isTiramisuPlus
@@ -29,6 +30,7 @@ import org.fossify.voicerecorder.extensions.config
 import org.fossify.voicerecorder.extensions.deleteTrashedRecordings
 import org.fossify.voicerecorder.extensions.getAllRecordings
 import org.fossify.voicerecorder.extensions.hasRecordings
+import org.fossify.voicerecorder.extensions.launchAbout
 import org.fossify.voicerecorder.extensions.launchFolderPicker
 import org.fossify.voicerecorder.helpers.BITRATES
 import org.fossify.voicerecorder.helpers.DEFAULT_BITRATE
@@ -55,6 +57,8 @@ class SettingsActivity : SimpleActivity() {
 
         setupEdgeToEdge(padBottomSystem = listOf(binding.settingsNestedScrollview))
         setupMaterialScrollListener(binding.settingsNestedScrollview, binding.settingsAppbar)
+        // Rosenweg: gemeinsamer Abschnitt (Konto und Nextcloud, Updates, Ueber) ganz oben
+        RosenwegEinstellungen.einbinden(this, binding.settingsHolder) { launchAbout() }
     }
 
     override fun onResume() {
@@ -62,15 +66,11 @@ class SettingsActivity : SimpleActivity() {
         setupTopAppBar(binding.settingsAppbar, NavigationIcon.Arrow)
 
         setupCustomizeColors()
-        binding.settingsRwUpdatesHolder.setOnClickListener {
-            ch.rosenweg4303.updater.RosenwegUpdater.jetztPruefen(this)
-        }
         setupCustomizeWidgetColors()
         setupUseEnglish()
         setupLanguage()
         setupChangeDateTimeFormat()
         setupSaveRecordingsFolder()
-        setupNextcloud()
         setupFilenamePattern()
         setupExtension()
         setupBitrate()
@@ -136,19 +136,6 @@ class SettingsActivity : SimpleActivity() {
     private fun setupChangeDateTimeFormat() {
         binding.settingsChangeDateTimeFormatHolder.setOnClickListener {
             ChangeDateTimeFormatDialog(this) {}
-        }
-    }
-
-    /** Rosenweg: Anmeldung an der Nextcloud, damit Aufnahmen hochgeladen werden. */
-    private fun setupNextcloud() {
-        val konto = ch.rosenweg4303.cloud.KontoSpeicher(this).laden()
-        binding.settingsNextcloud.text = if (konto == null) {
-            getString(R.string.rw_nextcloud_aus)
-        } else {
-            getString(R.string.rw_nextcloud_an, konto.benutzer)
-        }
-        binding.settingsNextcloudHolder.setOnClickListener {
-            startActivity(android.content.Intent(this, ch.rosenweg4303.cloud.AnmeldenActivity::class.java))
         }
     }
 
