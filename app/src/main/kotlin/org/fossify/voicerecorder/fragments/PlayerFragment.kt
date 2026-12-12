@@ -87,7 +87,8 @@ class PlayerFragment(
 
     override fun onDestroy() {
         unregisterNoisyAudioReceiver()
-        player?.stop()
+        // Rosenweg: release() beendet auch eine laufende Wiedergabe; stop() im Zustand Idle (noch
+        // keine Aufnahme gespielt) ist nicht erlaubt und meldet MediaPlayer-Fehler -38 (Dauertest)
         player?.release()
         player = null
 
@@ -196,7 +197,8 @@ class PlayerFragment(
 
             binding.recordingsPlaceholder.text = context.getString(stringId)
             resetProgress(null)
-            player?.stop()
+            // Rosenweg: reset() geht in jedem Zustand, stop() nicht im Zustand Idle (Fehler -38)
+            player?.reset()
         }
 
         val adapter = getRecordingsAdapter()
