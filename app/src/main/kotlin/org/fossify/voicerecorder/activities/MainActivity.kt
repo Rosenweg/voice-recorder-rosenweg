@@ -80,7 +80,7 @@ class MainActivity : SimpleActivity() {
             if (it) {
                 tryInitVoiceRecorder()
                 // Rosenweg: beim ersten Start auf die Nextcloud hinweisen (ablehnen moeglich)
-                if (ersterStart) ch.rosenweg4303.cloud.Hinweis.beimErstenStart(this, "Deine Aufnahmen")
+                if (ersterStart) ch.rosenweg4303.cloud.Hinweis.beimErstenStart(this, "Ihre Aufnahmen")
                 // Rosenweg: persoenliche Einstellungen aus der Nextcloud (und Aenderungen dorthin)
                 if (ersterStart) ch.rosenweg4303.cloud.Einstellungen.abgleichen(this) { recreate() }
             } else {
